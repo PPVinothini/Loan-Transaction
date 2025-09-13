@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Menu</title>
+</head>
+<body>
+
+<div th:fragment="menu">
+    <style>
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .box {
+            width: 200px;
+            height: 15px;
+            border: 2px solid #333;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            background-color: #f2f2f2;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+        }
+
+    </style>
+
+
+
+    <div class="container">
+        <a class="box" th:href="@{/asure/login}"> 🏠 Home</a>
+        <a class="box" th:href="@{/asure/new}">➕ New Loan</a>
+        <a class="box" th:href="@{'/asure/shortlist'}">⚙️ Filter Policies</a>
+        <a class="box" th:href="@{/asure/view}">📄 View All Loans</a>
+
+    </div>
+
+</div>
+
+
+</body>
+</html>

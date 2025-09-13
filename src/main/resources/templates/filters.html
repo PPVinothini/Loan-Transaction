@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Loan Filters</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f8; /* static background color */
+            display: flex;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* ---------- Sidebar Menu ---------- */
+        .sidebar {
+            width: 220px;
+            background: rgba(0,0,0,0.85);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            box-shadow: 4px 0 12px rgba(0,0,0,0.5);
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            z-index: 10;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #ffeb3b;
+            text-shadow: 0 0 10px #ff9800;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: white;
+            padding: 12px;
+            margin: 6px 0;
+            border-radius: 8px;
+            transition: 0.3s;
+            font-size: 15px;
+            position: relative;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+        }
+
+        .sidebar a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #00e676;
+        }
+
+        .sidebar a::after {
+            content: attr(data-tip);
+            position: absolute;
+            left: 105%;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #222;
+            color: #fff;
+            padding: 5px 8px;
+            border-radius: 5px;
+            font-size: 12px;
+            display: none;
+        }
+
+        .sidebar a:hover::after {
+            display: block;
+        }
+
+        @keyframes twinkle {
+            from { opacity: 0.6; }
+            to { opacity: 1; }
+        }
+
+        /* ---------- Wrapper for Cards ---------- */
+        .wrapper {
+            margin-left: 240px; /* space for sidebar */
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            width: calc(100% - 240px);
+            padding: 40px 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 320px;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2575fc;
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        input[type="text"] {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        input[type="submit"] {
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background-color: #6a11cb;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #2575fc;
+        }
+
+        /* ---------- Footer ---------- */
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(21, 101, 192, 0.9);
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-size: 16px;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.4);
+            z-index: 100;
+        }
+
+        footer marquee {
+            font-weight: bold;
+            animation: twinkle 2s infinite alternate;
+        }
+
+        @media (max-width: 768px) {
+            .wrapper {
+                flex-direction: column;
+                margin-left: 0;
+            }
+            .sidebar {
+                width: 100%;
+                flex-direction: row;
+                justify-content: space-around;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>📌 Menu</h2>
+    <a href="/asure/login" data-tip="Go to Login Page">🏠 Home</a> <!-- Home button added -->
+    <a href="/asure/new" data-tip="Apply for a new loan">➕ New Loan</a>
+    <a href="/asure/view" data-tip="Check all your loans">📑 View Loans</a>
+    <a href="/asure/shortlist" data-tip="Filter loans as per need">🔍 Filter Loans</a>
+    <div class="marquee-box" style="margin-top:auto;">
+        <marquee scrollamount="4">💡 Tip: Choose the right loan for your needs | 💸 Low Interest | 🔒 100% Secure | ⚡ Quick Approval</marquee>
+    </div>
+</div>
+
+<div class="wrapper">
+    <div class="card">
+        <h2>Loan Amount Range</h2>
+        <form th:action="@{'/asure/filters/amount'}" th:method="post">
+            <input type="text" name="start" placeholder="Start Amount">
+            <input type="text" name="end" placeholder="End Amount">
+            <input type="submit" value="Filter">
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Loan Type Search</h2>
+        <form th:action="@{'/asure/filters/types'}" th:method="get">
+            <input type="text" name="search" placeholder="Loan Type">
+            <input type="submit" value="Filter">
+        </form>
+    </div>
+</div>
+
+<footer>
+    <marquee scrollamount="5">💡 Tip: Keep track of your loans | 🔒 Secure & Transparent | ⚡ Quick Approvals | 🏦 Smart Borrowing</marquee>
+</footer>
+
+</body>
+</html>

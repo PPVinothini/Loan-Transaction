@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Loan Transaction - Login</title>
+    <style>
+        /* ---------- BASE (kept and extended) ---------- */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: url("https://www.shutterstock.com/image-photo/financial-loan-concept-businessman-hand-260nw-1924992108.jpg") no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        /* dark overlay for readability */
+        .overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.65);
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        /* ---------- HEADER & FOOTER (pinned) ---------- */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: linear-gradient(90deg,#0d47a1,#1976d2);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 600;
+            z-index: 2; /* above overlay */
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .site-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: linear-gradient(90deg,#1565c0,#0d47a1);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            z-index: 2; /* above overlay */
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.25);
+        }
+
+        /* ---------- MAIN LAYOUT ---------- */
+        .main-wrapper {
+            position: relative;
+            z-index: 1; /* above overlay but below header/footer */
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 100px auto 90px auto; /* space for header & footer */
+            padding: 0 24px;
+        }
+
+        /* Left column: keep your login container exactly as provided but place it on the left */
+        .left {
+            flex: 1 1 580px;
+            display: flex;
+            justify-content: flex-start; /* align left */
+        }
+
+        /* Right column: carousel area */
+        .right {
+            width: 420px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ---------- KEEP ORIGINAL login-container STYLE ---------- */
+        .login-container {
+            position: relative;
+            background: rgba(255,255,255,0.95);
+            padding: 40px 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            text-align: center;
+            width: 400px;
+            z-index: 1;
+            animation: fadeIn 1.5s ease-in-out;
+            color: #2c3e50; /* override text color for inside box */
+        }
+
+        .login-container h1 {
+            margin-bottom: 10px;
+            font-size: 28px;
+            color: #2c3e50;
+        }
+
+        .quote {
+            font-size: 14px;
+            font-style: italic;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .marquee-box {
+            background: #3498db;
+            color: white;
+            padding: 8px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        marquee { font-size: 14px; font-weight: bold; }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 12px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-top: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn:hover { background: #219150; transform: scale(1.05); }
+
+        .popup { display: none; position: absolute; top: -50px; left: 50%; transform: translateX(-50%); background: #2ecc71; color: white; padding: 8px 15px; border-radius: 10px; font-size: 14px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        .btn:hover + .popup { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ---------- IMAGE CAROUSEL ---------- */
+        .carousel {
+            width: 380px;
+            height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+            position: relative;
+            background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(0,0,0,0.06));
+        }
+
+        .carousel img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            animation: twinkle 3s infinite alternate;
+            transition: opacity 0.6s ease-in-out;
+        }
+
+        @keyframes twinkle { from { opacity: 0.85; transform: scale(0.99); } to { opacity: 1; transform: scale(1.02); } }
+
+        /* small dots */
+        .dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.6); cursor: pointer; }
+        .dot.active { background: #ffeb3b; box-shadow: 0 0 6px rgba(255,235,59,0.6); }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 900px) {
+            .main-wrapper { flex-direction: column; margin: 90px 18px 110px 18px; }
+            .right { width: 100%; margin-top: 20px; }
+            .carousel { width: 100%; height: 220px; }
+            .left { justify-content: center; }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<header class="site-header">🌟 Loan Portal — Start Smart, Borrow Wisely 🌟</header>
+
+<div class="main-wrapper">
+    <div class="left">
+        <!-- Keep the exact login-container content (unchanged) -->
+        <div class="login-container">
+            <h1>🔐 Loan Transaction Login</h1>
+            <p class="quote">"Secure your future, manage your loans wisely."</p>
+
+            <div class="marquee-box">
+                <marquee scrollamount="5">
+                    💡 "A small loan today builds a bigger tomorrow." | 🔒 "Security & trust are our top priorities." | 🏦 "Loans made simple & transparent."
+                </marquee>
+            </div>
+            <form th:action="@{/asure/login}" method="post">
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button  class="btn" type="submit">🚀 Get Started</button>
+                <div th:if="${error}" th:text="${error}" style="color:red;"></div>
+                <div class="popup">Redirecting to Loan Application...</div>
+            </form>
+        </div>
+    </div>
+
+    <div class="right">
+        <div class="carousel">
+            <img id="carouselImg" src="https://cdn.pixabay.com/photo/2016/11/29/03/53/money-1867251_1280.jpg" alt="carousel image">
+            <div class="dots" id="dots"></div>
+        </div>
+    </div>
+</div>
+
+<footer class="site-footer">&copy; 2025 Loan Portal | Empowering Dreams, One Loan at a Time</footer>
+
+<!-- ---------- Carousel JS ---------- -->
+<script>
+    (function(){
+        const images = [
+            'http://www.sdgyoungleaders.org/wp-content/uploads/2020/11/short-term-personal-loans.png',
+            'https://okcredit-blog-images-prod.storage.googleapis.com/2020/12/shutterstock_405438229.jpg',
+            'https://images.pexels.com/photos/4968650/pexels-photo-4968650.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+            'https://www.postoast.com/wp-content/uploads/2024/01/education-loans.jpg',
+            'https://thumbs.dreamstime.com/b/diagram-loans-presenting-important-types-85670736.jpg'
+        ];
+
+        let idx = 0;
+        const imgEl = document.getElementById('carouselImg');
+        const dotsEl = document.getElementById('dots');
+
+        // create dots
+        images.forEach((_, i) => {
+            const d = document.createElement('div');
+            d.className = 'dot' + (i===0? ' active':'');
+            d.addEventListener('click', () => { idx = i; show(); resetTimer(); });
+            dotsEl.appendChild(d);
+        });
+
+        function show(){
+            // fade effect
+            imgEl.style.opacity = 0;
+            setTimeout(()=>{
+                imgEl.src = images[idx];
+                imgEl.style.opacity = 1;
+                updateDots();
+            }, 300);
+        }
+
+        function updateDots(){
+            const all = dotsEl.children;
+            for(let i=0;i<all.length;i++){
+                all[i].classList.toggle('active', i===idx);
+            }
+        }
+
+        function next(){ idx = (idx+1) % images.length; show(); }
+        let timer = setInterval(next, 3000);
+        function resetTimer(){ clearInterval(timer); timer = setInterval(next, 3000); }
+
+        // initial
+        imgEl.src = images[0];
+        updateDots();
+
+        // accessibility: pause on hover
+        const carousel = document.querySelector('.carousel');
+        carousel.addEventListener('mouseenter', () => { clearInterval(timer); });
+        carousel.addEventListener('mouseleave', () => { resetTimer(); });
+
+    })();
+</script>
+
+</body>
+</html>
